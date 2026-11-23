@@ -1,5 +1,7 @@
 # NOW - eval-gated-lora-agent
 
+Index: Support agent gated on database state. **Live and measured.** Next: Daniel's ship call on the web-layer check.
+
 Status: **stage 6 is live and measured, a bad preset is refused at the web layer,
 and the artifact is published to a private Hub repo, 2026-11-16.** The endpoint and
 the browser demo are deployed and verified. Agent: `POST
