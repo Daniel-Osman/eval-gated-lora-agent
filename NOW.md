@@ -25,16 +25,9 @@ stage-6 record read 18.16068483. Training stays frozen at `full-20261114T201900Z
 0.2051 -> 0.0840, est. `$0.8592`, on the Modal Volume, not in this repo (see
 `HISTORY.md` for the superseded freeze note).
 
-One line per stage: harness - 171 tests, 284 cases and a 32-case holdout frozen.
-Teacher - 178 admitted traces of 284, gated, manifested, leak check CLEAN. Train -
-three runs, the third frozen. Measure - Phase A base 101 / adapter 233 approvals;
-Phase B moved 45 and 7 rows; the adjudicator found 0 unsupported claims in 118
-approved adapter adversarial drafts against 2 in 36. Serve - endpoint and demo
-live, 309 s idle cold, 384 s post-deploy first, 2-3 s warm, 400 in 0.96 s and
-4.85 s with no GPU wake, 319 s cold forward, N-110 rejected, N-104 in the
-browser. Export - private Hub repo `Daneil960/eval-gated-qwen3.8-27b`, **16
-files**, 19,075,487,300 bytes, `private True`, anonymous read 401; the card alone
-was rewritten on 2026-11-17 at commit `c44ae4c7a83988e8ce35b4cdd7ec075cb3310169`.
+One line per stage (detail moved to `HISTORY.md`): harness frozen; teacher 178/284
+admitted; train frozen on the third run; Phase A/B measured; serve live (309 s cold,
+2-3 s warm, web-layer 400); export private Hub repo, 16 files.
 
 **One slice now carries a fresh-context PASS:** the publish code-fix slice, on
 2026-11-17, after the card re-upload and the seven-check verify. Milestones 2, 3, 4,
@@ -55,20 +48,9 @@ deploy record that preceded this slice (384 s post-deploy first request, REJECTE
 N-110, 3 s warm, 309 s idle cold, scale-down to 0, N-104 in the browser) is in
 `HISTORY.md` under Verified history. `git diff --check` exit 0, no output.
 
-Verified 2026-11-17, private Hub export, after the card-only upload:
-`python -m modal run serve/export_hf.py --verify-only
-Daneil960/eval-gated-qwen3.8-27b` -> exit 0, seven checks: `ok private is True`;
-`ok list_repo_files agrees with model_info on 16 files`; `ok model.safetensors is
-18,568,390,152 bytes`; `ok adapter/adapter_model.safetensors is 467,062,560
-bytes`; `ok 15 source files match the repo in name and size`; `ok 1 Hub-written
-file allowed: .gitattributes`; `ok anonymous read refused with HTTP 401`. Repo
-**`Daneil960/eval-gated-qwen3.8-27b`**, **16 files, 19,075,487,300 bytes**, head
-`c44ae4c7a83988e8ce35b4cdd7ec075cb3310169`. The card-only upload printed `card
-bytes 6,890`, `other files kept 15 at their previous size`, and changed no other
-file; the earlier upload was head `417d1ff` at 19,075,486,047 bytes and a 5,637-byte
-card. The token lives only in the Modal secret `scenesift-hf` (`HF_TOKEN`). Spend:
-the meter read 18.65353634 before the card upload and 18.65353634 after it, so this
-turn added 0.00000000 metered and 0.00 billed; the counter moves with use and lags.
+Verified 2026-11-17 (export summary): seven-check verify-only exit 0; private repo
+`Daneil960/eval-gated-qwen3.8-27b`, 16 files, 19,075,487,300 bytes, head `c44ae4c…`;
+full record moved to `HISTORY.md`.
 
 ## Next
 
